@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Philosophers.Cli/Philosophers.Cli.csproj" />
+  <Project Path="Philosophers.Core/Philosophers.Core.csproj" />
+</Solution>
