@@ -77,6 +77,7 @@ public static class SimulationRunner
             var preemptions = philosophers.Sum(p => p.Preemptions);
             var throughput = elapsedSeconds > 0 ? totalMeals / elapsedSeconds : 0;
             var avgConcurrentEaters = sampleCount > 0 ? (double)eatingSamplesSum / sampleCount : 0;
+            var (meanWait, p95Wait, p99Wait, maxWait) = MetricsCalculator.ComputeWaitStats(philosophers);
 
             return new SimulationResult
             {
@@ -90,11 +91,12 @@ public static class SimulationRunner
                 DeadlockOccurred = deadlockOccurred,
                 LivelockRetries = livelockRetries,
                 Preemptions = preemptions,
-                MeanWaitMs = 0,
-                P95WaitMs = 0,
-                P99WaitMs = 0,
-                MaxWaitMs = 0,
-                JainFairnessIndex = 0,
+                MeanWaitMs = meanWait,
+                P95WaitMs = p95Wait,
+                P99WaitMs = p99Wait,
+                MaxWaitMs = maxWait,
+                JainFairnessIndex = MetricsCalculator.ComputeJainFairness(philosophers),
+                
             };
         }
         finally
