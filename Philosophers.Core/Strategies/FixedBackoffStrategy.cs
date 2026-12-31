@@ -1,9 +1,12 @@
 namespace Philosophers.Core.Strategies;
 
-public sealed class FixedBackoffStrategy(TimeSpan? backoff = null) : IArbitrationStrategy
+public sealed class FixedBackoffStrategy(TimeSpan? backoff = null, SimulationSpeed? speed = null) : IArbitrationStrategy
 {
     private readonly TimeSpan _backoff = backoff ?? TimeSpan.FromMilliseconds(5);
+    private readonly SimulationSpeed _speed = speed ?? SimulationSpeed.RealTime;
+    private long _liveRetries;
     public string Name => "FixedBackoff";
+    public long LiveRetries => Volatile.Read(ref _liveRetries);
 
     public AcquisitionResult AcquireForks(int philosopherId, Fork leftFork, Fork rightFork, Action cleanFirstFork, CancellationToken ct)
     {
@@ -23,8 +26,9 @@ public sealed class FixedBackoffStrategy(TimeSpan? backoff = null) : IArbitratio
                 leftFork.Release();
                 hasLeft = false;
                 retries++;
+                Interlocked.Increment(ref _liveRetries);
 
-                if (ct.WaitHandle.WaitOne(_backoff)) break;
+                if (ct.WaitHandle.WaitOne(_speed.Scale(_backoff))) break;
             }
         }
         catch (OperationCanceledException)

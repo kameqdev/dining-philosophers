@@ -1,8 +1,10 @@
 namespace Philosophers.Core.Strategies;
 
-public sealed class WatchdogPreemptionStrategy(TimeSpan? waitTimeout = null) : IArbitrationStrategy
+public sealed class WatchdogPreemptionStrategy(TimeSpan? waitTimeout = null, SimulationSpeed? speed = null)
+    : IArbitrationStrategy
 {
     private readonly TimeSpan _waitTimeout = waitTimeout ?? TimeSpan.FromMilliseconds(20);
+    private readonly SimulationSpeed _speed = speed ?? SimulationSpeed.RealTime;
 
     public string Name => "WatchdogPreemption";
 
@@ -24,14 +26,14 @@ public sealed class WatchdogPreemptionStrategy(TimeSpan? waitTimeout = null) : I
                 hasLeft = true;
                 cleanFirstFork();
 
-                if (rightFork.TryAcquire(philosopherId, _waitTimeout, ct))
+                if (rightFork.TryAcquire(philosopherId, _speed.Scale(_waitTimeout), ct))
                     return new AcquisitionResult(true, Preemptions: preemptions);
 
                 leftFork.Release();
                 hasLeft = false;
                 preemptions++;
 
-                if (ct.WaitHandle.WaitOne(1))
+                if (ct.WaitHandle.WaitOne(_speed.Scale(TimeSpan.FromMilliseconds(1))))
                     break;
             }
         }

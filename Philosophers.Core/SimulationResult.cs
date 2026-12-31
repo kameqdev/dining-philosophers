@@ -15,6 +15,7 @@ public sealed record SimulationResult
     public required double JainFairnessIndex { get; init; }
     public required double AvgConcurrentEaters { get; init; }
     public required bool DeadlockOccurred { get; init; }
+    public bool LivelockOccurred { get; init; }
     public required long LivelockRetries { get; init; }
     public required long Preemptions { get; init; }
     
