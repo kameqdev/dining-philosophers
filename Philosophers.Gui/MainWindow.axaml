@@ -1,0 +1,94 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:Philosophers.Gui"
+        x:Class="Philosophers.Gui.MainWindow"
+        Title="Dining Philosophers — Live Visualizer"
+        Width="1060"
+        Height="740"
+        MinWidth="880"
+        MinHeight="580"
+        Background="#0F172A">
+
+  <DockPanel>
+    <!-- Top Controls (2 compact rows) -->
+    <Border DockPanel.Dock="Top" Background="#1E293B" Padding="12,10" BorderBrush="#334155" BorderThickness="0,0,0,1">
+      <StackPanel Spacing="8">
+        <!-- Row 1: Strategy, N, Profile, Speed, Start/Stop -->
+        <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+          <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+            <TextBlock Text="Strategy:" VerticalAlignment="Center" Foreground="#CBD5E1" />
+            <ComboBox x:Name="StrategyBox" Width="225" />
+          </StackPanel>
+
+          <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+            <TextBlock Text="N:" VerticalAlignment="Center" Foreground="#CBD5E1" />
+            <ComboBox x:Name="CountBox" Width="70" />
+          </StackPanel>
+
+          <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+            <TextBlock Text="Profile:" VerticalAlignment="Center" Foreground="#CBD5E1" />
+            <ComboBox x:Name="ProfileBox" Width="160" SelectionChanged="OnProfileChanged" />
+          </StackPanel>
+
+          <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+            <TextBlock Text="Speed:" VerticalAlignment="Center" Foreground="#CBD5E1" />
+            <ComboBox x:Name="SpeedBox" Width="100" SelectionChanged="OnSpeedChanged" />
+          </StackPanel>
+
+          <Button x:Name="StartButton" Content="Start" Click="OnStartClick" Padding="16,6" />
+          <Button x:Name="StopButton" Content="Stop" Click="OnStopClick" Padding="16,6" IsEnabled="False" />
+        </StackPanel>
+
+        <!-- Row 2: Custom stage timings (ms at 1x) + Sync start + Livelock preset -->
+        <StackPanel Orientation="Horizontal" Spacing="14" VerticalAlignment="Center">
+          <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+            <TextBlock Text="Think (ms):" VerticalAlignment="Center" Foreground="#94A3B8" FontSize="12" />
+            <TextBox x:Name="ThinkMinBox" Width="46" Text="1" FontSize="12" Padding="6,4" />
+            <TextBlock Text="–" VerticalAlignment="Center" Foreground="#94A3B8" />
+            <TextBox x:Name="ThinkMaxBox" Width="46" Text="3" FontSize="12" Padding="6,4" />
+          </StackPanel>
+
+          <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+            <TextBlock Text="Clean (ms):" VerticalAlignment="Center" Foreground="#94A3B8" FontSize="12" />
+            <TextBox x:Name="CleanMinBox" Width="46" Text="1" FontSize="12" Padding="6,4" />
+            <TextBlock Text="–" VerticalAlignment="Center" Foreground="#94A3B8" />
+            <TextBox x:Name="CleanMaxBox" Width="46" Text="2" FontSize="12" Padding="6,4" />
+          </StackPanel>
+
+          <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+            <TextBlock Text="Eat (ms):" VerticalAlignment="Center" Foreground="#94A3B8" FontSize="12" />
+            <TextBox x:Name="EatMinBox" Width="46" Text="15" FontSize="12" Padding="6,4" />
+            <TextBlock Text="–" VerticalAlignment="Center" Foreground="#94A3B8" />
+            <TextBox x:Name="EatMaxBox" Width="46" Text="25" FontSize="12" Padding="6,4" />
+          </StackPanel>
+
+          <CheckBox x:Name="SyncStartBox" Content="Sync start" Foreground="#CBD5E1" FontSize="12" VerticalAlignment="Center" />
+
+          <Button x:Name="LivelockPresetButton"
+                  Content="Livelock Preset"
+                  Click="OnLivelockPresetClick"
+                  Padding="10,4"
+                  FontSize="12" />
+
+          <Button x:Name="ResetButton"
+                  Content="Reset"
+                  Click="OnResetClick"
+                  Padding="10,4"
+                  FontSize="12" />
+        </StackPanel>
+      </StackPanel>
+    </Border>
+
+    <!-- Bottom Metrics Bar -->
+    <Border DockPanel.Dock="Bottom" Background="#1E293B" Padding="12,8" BorderBrush="#334155" BorderThickness="0,1,0,0">
+      <TextBlock x:Name="MetricsText"
+                 Foreground="#E2E8F0"
+                 FontFamily="Consolas, Monospace"
+                 FontSize="12"
+                 Text="Ready." />
+    </Border>
+
+    <!-- Live Table Visualization -->
+    <local:TableCanvas x:Name="TableView" />
+  </DockPanel>
+</Window>
